@@ -1,4 +1,4 @@
-# bb-plugin-jenkins
+# bb-plugin-jenkins-hktlabs
 
 Jenkins jobs, builds, and console logs inside BB — with build triggering behind
 a confirmation, and one-click agent dispatch on a failure.
@@ -6,13 +6,13 @@ a confirmation, and one-click agent dispatch on a failure.
 Install it directly from this repository:
 
 ```sh
-bb plugin install git:https://github.com/Willhong/bb-plugin-jenkins.git@main
+bb plugin install git:https://github.com/Willhong/bb-plugin-jenkins-hktlabs.git@main
 ```
 
 For development, install the checkout in place instead:
 
 ```sh
-bb plugin install ./bb-plugin-jenkins
+bb plugin install ./bb-plugin-jenkins-hktlabs
 ```
 
 ## What it does
