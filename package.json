@@ -1,6 +1,6 @@
 {
-  "name": "bb-plugin-jenkins-hktlabs",
-  "version": "0.1.1",
+  "name": "bb-plugin-jenkins",
+  "version": "0.1.2",
   "type": "module",
   "engines": {
     "bb": ">=0.35",
@@ -42,13 +42,13 @@
   "description": "Browse Jenkins jobs, builds, and console logs in BB, trigger builds behind a confirmation, and send failures to agents.",
   "private": true,
   "license": "MIT",
-  "homepage": "https://github.com/Willhong/bb-plugin-jenkins-hktlabs#readme",
+  "homepage": "https://github.com/Willhong/bb-plugin-jenkins#readme",
   "bugs": {
-    "url": "https://github.com/Willhong/bb-plugin-jenkins-hktlabs/issues"
+    "url": "https://github.com/Willhong/bb-plugin-jenkins/issues"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Willhong/bb-plugin-jenkins-hktlabs.git"
+    "url": "git+https://github.com/Willhong/bb-plugin-jenkins.git"
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
