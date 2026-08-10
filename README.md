@@ -15,6 +15,10 @@ For development, install the checkout in place instead:
 bb plugin install ./bb-plugin-jenkins
 ```
 
+BB reserves the plugin ID `jenkins` for its bundled plugin, so this external
+package installs as `jenkins-external`. Use that ID with plugin management
+commands.
+
 ## What it does
 
 - **Sidebar panel**: every tracked job as a filterable table (search, status),
@@ -72,9 +76,9 @@ Jenkins with a self-signed certificate.
 | `defaultProject`   | The BB project agent threads spawn into.                                |
 
 ```
-bb plugin config jenkins set serverUrl "https://jenkins.example.com"
-bb plugin config jenkins set jobs "platform/api-build, release"
-bb plugin reload jenkins
+bb plugin config jenkins-external set serverUrl "https://jenkins.example.com"
+bb plugin config jenkins-external set jobs "platform/api-build, release"
+bb plugin reload jenkins-external
 ```
 
 Nested jobs use their full name, `folder/job`. Folders are walked all the way

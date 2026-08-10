@@ -1,5 +1,5 @@
 {
-  "name": "bb-plugin-jenkins",
+  "name": "bb-plugin-jenkins-external",
   "version": "0.1.2",
   "type": "module",
   "engines": {
