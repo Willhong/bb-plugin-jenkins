@@ -17,7 +17,7 @@
 // something a host reliably already has.
 import { request as httpRequest } from "node:http";
 import { request as httpsRequest } from "node:https";
-import { defineRpcContract, type BbPluginApi } from "@bb/plugin-sdk";
+import { defineRpcContract, type BbPluginApi } from "@get-bb/plugin-sdk";
 import { z } from "zod";
 
 const SYNC_INTERVAL_MS = 60_000;
@@ -1607,9 +1607,11 @@ export default async function plugin(bb: BbPluginApi) {
       "List Jenkins jobs with their last build status. Read-only; it never starts or stops a build.",
     instructions:
       "Use jenkins_list_jobs to see which CI jobs are failing before guessing from the repo, and jenkins_get_build to read the console log of a specific failure.",
-    experimental_statusLabels: {
-      pending: "Listing Jenkins jobs",
-      completed: "Listed Jenkins jobs",
+    presentation: {
+      label: {
+        pending: "Listing Jenkins jobs",
+        completed: "Listed Jenkins jobs",
+      },
     },
     parameters: z.object({
       status: z
@@ -1637,9 +1639,11 @@ export default async function plugin(bb: BbPluginApi) {
     name: "jenkins_get_build",
     description:
       "Read one Jenkins build in detail, including the tail of its console log. Omit the build number for the most recent build. Read-only.",
-    experimental_statusLabels: {
-      pending: "Reading Jenkins build",
-      completed: "Read Jenkins build",
+    presentation: {
+      label: {
+        pending: "Reading Jenkins build",
+        completed: "Read Jenkins build",
+      },
     },
     parameters: z.object({
       job: z
@@ -1700,9 +1704,11 @@ export default async function plugin(bb: BbPluginApi) {
       "Start a Jenkins build. This changes CI: the user is shown a confirmation with the exact job and parameters and must approve before anything is sent.",
     instructions:
       "jenkins_trigger_build always asks the user to approve first, so call it only when starting a build is genuinely the next step — never to poll or to 'see what happens'.",
-    experimental_statusLabels: {
-      pending: "Awaiting approval to start a Jenkins build",
-      completed: "Started a Jenkins build",
+    presentation: {
+      label: {
+        pending: "Awaiting approval to start a Jenkins build",
+        completed: "Started a Jenkins build",
+      },
     },
     parameters: z.object({
       job: z
