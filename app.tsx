@@ -20,6 +20,7 @@ import {
 } from "react";
 import {
   definePluginApp,
+  UrlLink,
   useBbNavigate,
   useRealtime,
   useRpc,
@@ -40,6 +41,7 @@ import type {
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
 import { Input } from "@/components/ui/input";
 import {
   Select,
@@ -158,6 +160,25 @@ function FavoriteToggle({ job }: { job: string }) {
 
 function errorText(error: unknown): string {
   return error instanceof Error ? error.message : String(error);
+}
+
+function JenkinsJobLink({ job, compact = false }: { job: JenkinsJob; compact?: boolean }) {
+  if (!/^https?:\/\//i.test(job.url)) return null;
+
+  return (
+    <Button asChild size="sm" variant={compact ? "ghost" : "outline"}>
+      <UrlLink
+        href={job.url}
+        aria-label={`Open ${job.fullName} in Jenkins`}
+        title="Open in Jenkins"
+        onClick={(event) => event.stopPropagation()}
+        onKeyDown={(event) => event.stopPropagation()}
+      >
+        <Icon name="ExternalLink" />
+        {compact ? null : "Open in Jenkins"}
+      </UrlLink>
+    </Button>
+  );
 }
 
 function relativeTime(epochMs: number): string {
@@ -601,7 +622,7 @@ function JobsTable({
               <span className="hidden shrink-0 whitespace-nowrap text-xs text-muted-foreground @md:inline">
                 {relativeTime(job.lastBuildTimestamp)}
               </span>
-              <span className="shrink-0">
+              <span className="flex shrink-0 items-center gap-1">
                 {job.buildable ? (
                   <Button
                     size="sm"
@@ -617,6 +638,7 @@ function JobsTable({
                     {pending === job.fullName ? "…" : "▶"}
                   </Button>
                 ) : null}
+                <JenkinsJobLink job={job} compact />
               </span>
             </div>
           </li>
@@ -926,6 +948,7 @@ function JobView({
         >
           Build…
         </Button>
+        <JenkinsJobLink job={detail.job} />
       </div>
 
       <div className="space-y-2 rounded-md border border-border p-3">
