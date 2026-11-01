@@ -26,7 +26,6 @@ import {
   useRpc,
   type PluginNavPanelProps,
   type PluginPendingInteractionProps,
-  type PluginThreadPanelProps,
 } from "@get-bb/plugin-sdk/app";
 import type {
   JenkinsBuild,
@@ -1380,7 +1379,7 @@ function JenkinsPanel({ subPath }: PluginNavPanelProps) {
  * A panel tab has no route of its own (there is no `subPath` here), so the
  * jobs/job/build navigation lives in component state instead of the URL.
  */
-function JenkinsSidePanel(_props: PluginThreadPanelProps) {
+function JenkinsSidePanel(_props: { threadId: string }) {
   const status = useStatus();
   const [filter, setFilter] = useState<Filter>(NO_FILTER);
   const [folder, setFolder] = useState("");
@@ -1433,7 +1432,9 @@ export default definePluginApp((app) => {
     component: JenkinsPanel,
     headerContent: PanelHeader,
   });
-  app.slots.threadPanelAction({
+  app.slots.experimental_tab({
+    context: { kind: "thread" },
+    availability: "action",
     id: "jobs",
     title: "Jenkins",
     icon: "Toolbox",
